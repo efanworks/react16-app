@@ -1,0 +1,47 @@
+{
+  "include": ["src/"],
+  "exclude": ["node_modules/"],
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Environment Settings
+    "moduleResolution": "bundler", // 模仿打包工具的行为，允许你省略文件后缀（.tsx, .ts）
+    // See also https://aka.ms/tsconfig/module
+    "module": "preserve", // 决定生成的代码使用哪种模块格式（ESM 还是 CommonJS）。preserve 表示不要修改我的模块语法，避免webpack tree shaking失败
+    "target": "esnext", // 不要帮我把 async/await 或 箭头函数 转换成旧版的 ES5，直接保留最新的 ECMAScript 语法。后面有babel专门做这个事情
+    "types": [],
+    // For nodejs:
+    // "lib": ["esnext"],
+    // "types": ["node"],
+    // and npm install -D @types/node
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+  }
+}

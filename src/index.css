@@ -1,0 +1,14 @@
+/* 这是root ，啊啊啊 */
+
+.root {
+  border: 1px solid red;
+}
+
+@font-face {
+  font-family: 'MyCustomFont';
+  src: url("./font/TaoBaoMaiCaiTi-Regular.woff2");
+}
+
+.myDiv {
+  font-family: 'MyCustomFont';
+}
