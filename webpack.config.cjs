@@ -64,8 +64,14 @@ module.exports = {
     }
   },
   resolve: {
-    // 按顺序匹配后缀：如果找不到 index，就找 index.tsx，再找 index.ts ...
-    extensions: [".tsx", ".ts", ".jsx", ".js"]
+    // 1. 按顺序匹配后缀：如果找不到 index，就找 index.tsx，再找 index.ts ...
+    extensions: [".tsx", ".ts", ".jsx", ".js"],
+    // 2. 告诉 Webpack 哪些目录下查找第三方模块（减少搜索层级）
+    modules: [path.resolve(__dirname, "src"), "node_modules"],
+    // 3. 路径别名（减少相对路径 ../../../ 的计算）
+    alias: {
+      "@": path.resolve(__dirname, "src") // 记得在tsconfig也配置别名，这里的alias只针对webpack打包
+    }
   },
   module: {
     rules: [

@@ -3,6 +3,10 @@
   "exclude": ["node_modules/"],
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"] // 告诉 TS：看到 @/ 开头的，去 src/ 下找
+    },
     // File Layout
     "rootDir": "./src",
     "outDir": "./dist",
