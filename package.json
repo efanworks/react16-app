@@ -10,7 +10,7 @@
     "dev:ESM": "node ./src/ESM/index.mjs",
     "build": "rimraf build && webpack --config webpack.config.cjs --node-env=development",
     "start": "webpack serve --node-env=development",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc"
   },
   "keywords": [],
   "author": "",

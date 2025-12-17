@@ -13,6 +13,7 @@
     "module": "preserve", // 决定生成的代码使用哪种模块格式（ESM 还是 CommonJS）。preserve 表示不要修改我的模块语法，避免webpack tree shaking失败
     "target": "esnext", // 不要帮我把 async/await 或 箭头函数 转换成旧版的 ES5，直接保留最新的 ECMAScript 语法。后面有babel专门做这个事情
     "types": [],
+    "noEmit": true,
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
