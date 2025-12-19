@@ -1,4 +1,5 @@
 import { lazy, useState, Suspense } from "react";
+import _ from "lodash";
 import "./index.css";
 
 const Greeting = lazy(() =>
@@ -9,6 +10,7 @@ export default function Employee() {
   const [count, setCount] = useState(0);
 
   const handleClick = () => {
+    console.log("handle employee click: ", _.floor(count + 1));
     setCount(count + 1);
   };
 

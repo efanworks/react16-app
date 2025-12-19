@@ -53,14 +53,8 @@ module.exports = {
         return true;
       },
       cacheGroups: {
-        // reactVendors: {
-        //   test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/,
-        //   name: "react-vendors-remote",
-        //   priority: 30, // 优先级最高，确保优先满足这个组
-        //   reuseExistingChunk: true
-        // },
         defaultVendors: {
-          test: /[\\/]node_modules[\\/](?!(react|react-dom)[\\/])/,
+          test: /[\\/]node_modules[\\/](?!(react|react-dom|lodash)[\\/])/,
           // 关键点：将 name 明确设置为一个字符串，覆盖 Webpack 5 的 name: false 默认值
           name: "default-vendors-remote",
           priority: -10,
@@ -130,14 +124,18 @@ module.exports = {
       name: "mf_employee",
       filename: "js/mf_employee.js",
       exposes: {
-        "./Employee": `${path.resolve("src", "mf")}/index.js`
+        "./Employee": `${path.resolve("src", "mf")}/index.jsx`
       },
       shared: {
-        react: { singleton: true, requiredVersion: "19.2.1", import: false },
+        react: { singleton: true, requiredVersion: "19.2.1" },
         "react-dom": {
           singleton: true,
-          requiredVersion: "19.2.1",
-          import: false
+          requiredVersion: "19.2.1"
+        },
+        lodash: {
+          singleton: true,
+          requiredVersion: "4.17.21",
+          import: false // 不使用自己的lodash
         }
       }
     })
