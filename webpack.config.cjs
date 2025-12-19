@@ -1,5 +1,6 @@
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { DefinePlugin } = require("webpack");
+const { ModuleFederationPlugin } = require("webpack").container;
 const ConsoleLogOnBuildWebpackPlugin = require("./ConsoleLogOnBuildWebpackPlugin.cjs");
 const { BundleAnalyzerPlugin } = require("webpack-bundle-analyzer");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
@@ -22,7 +23,7 @@ module.exports = {
   devServer: {
     port: 8080,
     devMiddleware: {
-      publicPath: "/"
+      publicPath: "http://localhost:8080/"
     },
     historyApiFallback: true //当服务器收到一个它不认识的请求（比如 /search）时，它不再返回 404，而是假装没看见，统一返回 index.html。一旦 index.html 加载，React Router 脚本就会运行，它会发现地址栏是 /search，然后自动渲染出 <Search /> 组件。
   },
@@ -34,7 +35,7 @@ module.exports = {
     path: path.resolve(__dirname, "build"),
     filename: "js/[name].[contenthash].bundle.js", // 只影响最初加载的输出文件
     chunkFilename: "js/[name].[chunkhash].js", // non-initial chunk
-    publicPath: "/"
+    publicPath: "http://localhost:8080/"
   },
   optimization: {
     usedExports: true,
@@ -45,18 +46,23 @@ module.exports = {
       new CssMinimizerPlugin()
     ],
     splitChunks: {
-      chunks: "all",
+      chunks(chunk) {
+        if (chunk.name === "mf_employee") {
+          return false;
+        }
+        return true;
+      },
       cacheGroups: {
-        reactVendors: {
-          test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/,
-          name: "react-vendors",
-          priority: 30, // 优先级最高，确保优先满足这个组
-          reuseExistingChunk: true
-        },
+        // reactVendors: {
+        //   test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/,
+        //   name: "react-vendors-remote",
+        //   priority: 30, // 优先级最高，确保优先满足这个组
+        //   reuseExistingChunk: true
+        // },
         defaultVendors: {
-          test: /[\\/]node_modules[\\/]/,
+          test: /[\\/]node_modules[\\/](?!(react|react-dom)[\\/])/,
           // 关键点：将 name 明确设置为一个字符串，覆盖 Webpack 5 的 name: false 默认值
-          name: "default-vendors",
+          name: "default-vendors-remote",
           priority: -10,
           reuseExistingChunk: true
         }
@@ -82,7 +88,7 @@ module.exports = {
       },
       {
         test: /.css$/,
-        use: [MiniCssExtractPlugin.loader, "css-loader"]
+        use: [MiniCssExtractPlugin.loader, "css-loader", "postcss-loader"]
         // use: [
         //   {
         //     loader: "style-loader"
@@ -119,6 +125,21 @@ module.exports = {
     new MiniCssExtractPlugin({
       filename: "styles/[name].[contenthash].css",
       chunkFilename: "styles/[id].[contenthash].css"
+    }),
+    new ModuleFederationPlugin({
+      name: "mf_employee",
+      filename: "js/mf_employee.js",
+      exposes: {
+        "./Employee": `${path.resolve("src", "mf")}/index.js`
+      },
+      shared: {
+        react: { singleton: true, requiredVersion: "19.2.1", import: false },
+        "react-dom": {
+          singleton: true,
+          requiredVersion: "19.2.1",
+          import: false
+        }
+      }
     })
   ]
 };

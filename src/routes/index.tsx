@@ -6,7 +6,6 @@ import NotFound from "../NotFound";
 
 const router = createBrowserRouter([
   {
-    path: "/",
     element: <Layout />,
     children: [
       {
@@ -16,6 +15,15 @@ const router = createBrowserRouter([
       {
         path: "search", // 路径为 /search 时，Outlet 显示这个
         element: <Search />,
+        loader: async function fetchSearchData() {
+          console.log('fetch search data...');
+          const res = await new Promise((resolve) => {
+            setTimeout(() => {
+              resolve({searchName: 'fan'});
+            }, 5000);
+          });
+          return res;
+        }
       },
       { path: "*", element: <NotFound /> }
     ],
